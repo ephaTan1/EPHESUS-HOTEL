@@ -1,4 +1,3 @@
-
 // ======================================
 // EPHESUS HOTEL - BACKEND SERVER
 // ======================================
@@ -23,6 +22,12 @@ const {
 } = require("./middleware/authMiddleware");
 
 const app = express();
+
+const isProduction = process.env.NODE_ENV === "production";
+
+if (isProduction) {
+    app.set("trust proxy", 1);
+}
 
 
 // ======================================
@@ -82,12 +87,12 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(
     session({
-        secret: process.env.SESSION_SECRET,
+        secret: process.env.SESSION_SECRET || "ephesus-hotel-fallback-secret-change-in-env",
         resave: false,
         saveUninitialized: false,
         cookie: {
             httpOnly: true,
-            secure: false,
+            secure: isProduction,
             sameSite: "lax",
             maxAge: 1000 * 60 * 60 * 24
         }
@@ -213,18 +218,34 @@ app.get("/api/status", (req, res) => {
 
 
 // ======================================
-// 11. START SERVER
+// 11. GLOBAL ERROR HANDLER
+// ======================================
+
+app.use((err, req, res, next) => {
+
+    console.error("Unhandled server error:", err.message);
+
+    res.status(500).json({
+        success: false,
+        message: "Internal server error."
+    });
+
+});
+
+
+// ======================================
+// 12. START SERVER
 // ======================================
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, async () => {
+app.listen(PORT, "0.0.0.0", async () => {
 
     console.log("------------------------------------");
     console.log("       EPHESUS HOTEL SERVER");
     console.log("------------------------------------");
 
-    console.log(`Server running at http://localhost:${PORT}`);
+    console.log(`Server running on port ${PORT}`);
     console.log("Backend is ready!");
 
     await testDatabaseConnection();
