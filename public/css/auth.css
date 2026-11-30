@@ -1,0 +1,300 @@
+
+/* EPHESUS HOTEL AUTHENTICATION DESIGN */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background: #f7f5f0;
+    color: #26364a;
+}
+
+a {
+    text-decoration: none;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* LEFT IMAGE PANEL */
+
+.auth-image {
+    position: relative;
+    min-height: 100vh;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+
+    background:
+        linear-gradient(rgba(12, 26, 43, .62), rgba(12, 26, 43, .76)),
+        url("https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200")
+        center/cover;
+}
+
+.signup-image {
+    background:
+        linear-gradient(rgba(12, 26, 43, .62), rgba(12, 26, 43, .76)),
+        url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200")
+        center/cover;
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: white;
+    font-weight: bold;
+}
+
+.image-text p {
+    color: #d8b77f;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.image-text h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.image-text span {
+    color: #e0e4e9;
+    font-size: 14px;
+}
+
+.image-footer {
+    color: #d5c5a9;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* RIGHT FORM PANEL */
+
+.auth-content {
+    padding: 35px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+}
+
+.back-link {
+    color: #66717d;
+    font-size: 13px;
+}
+
+.back-link:hover {
+    color: #b89a66;
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 430px;
+    margin: 45px auto;
+}
+
+.form-label {
+    color: #b89a66;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.auth-form-wrapper h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #172b43;
+    margin-bottom: 10px;
+}
+
+.auth-form-wrapper h2 em {
+    color: #b89a66;
+}
+
+.form-description {
+    color: #818b95;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* INPUTS */
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #25374d;
+}
+
+.form-group input {
+    width: 100%;
+    height: 48px;
+    border: 1px solid #e1e4e8;
+    padding: 0 14px;
+    font-size: 13px;
+    outline: none;
+    background: white;
+    border-radius: 3px;
+}
+
+.form-group input:focus {
+    border-color: #b89a66;
+    box-shadow: 0 0 0 3px rgba(184, 154, 102, .1);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #b89a66;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* CHECKBOXES */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 23px;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #68727c;
+}
+
+.form-options a,
+.policy-option a {
+    color: #b18d52;
+    font-weight: bold;
+}
+
+.policy-group {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin: 23px 0;
+}
+
+.policy-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 11px;
+    color: #68727c;
+    line-height: 1.7;
+}
+
+.policy-option input {
+    margin-top: 4px;
+    accent-color: #b89a66;
+}
+
+/* BUTTON */
+
+.auth-button {
+    width: 100%;
+    height: 51px;
+    background: #172b43;
+    border: none;
+    color: white;
+    font-weight: bold;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.auth-button:hover {
+    background: #b89a66;
+    color: #172b43;
+}
+
+/* FOOTER */
+
+.switch-auth {
+    text-align: center;
+    font-size: 12px;
+    color: #7c858e;
+    margin-top: 25px;
+}
+
+.switch-auth a {
+    color: #b18d52;
+    font-weight: bold;
+}
+
+.auth-bottom {
+    text-align: center;
+    font-size: 10px;
+    color: #9ba2a9;
+    padding: 15px 0;
+}
+
+.message {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #a33;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 850px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-image {
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .image-text h1 {
+        font-size: 38px;
+    }
+
+    .auth-content {
+        min-height: auto;
+        padding: 30px 25px;
+    }
+
+    .auth-form-wrapper {
+        margin: 45px auto;
+    }
+}

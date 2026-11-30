@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | EPHESUS HOTEL</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <!-- LEFT SIDE: HOTEL IMAGE -->
+        <div class="auth-image signup-image">
+
+            <a href="index.html" class="brand">
+                EPHESUS HOTEL
+            </a>
+
+            <div class="image-text">
+                <p>YOUR EXPERIENCE BEGINS HERE</p>
+
+                <h1>Discover a<br>better stay.</h1>
+
+                <span>
+                    Create your account and experience exceptional hospitality.
+                </span>
+            </div>
+
+            <span class="image-footer">
+                LUXURY • COMFORT • EXCELLENCE
+            </span>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: SIGNUP FORM -->
+        <div class="auth-content signup-content">
+
+            <a href="index.html" class="back-link">
+                ← Back to Home
+            </a>
+
+            <div class="auth-form-wrapper signup-wrapper">
+
+                <p class="form-label">JOIN EPHESUS HOTEL</p>
+
+                <h2>Create <em>Account.</em></h2>
+
+                <p class="form-description">
+                    Enter your details to get started.
+                </p>
+
+
+                <!-- REGISTRATION FORM -->
+                <form id="signupForm">
+
+                    <!-- FULL NAME -->
+                    <div class="form-group">
+
+                        <label for="fullName">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PHONE -->
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AGE AND POLICY CONFIRMATION -->
+                    <div class="policy-group">
+
+                        <label class="policy-option">
+
+                            <input
+                                type="checkbox"
+                                id="isOver18"
+                                required
+                            >
+
+                            <span>
+                                I confirm that I am 18 years old or above.
+                            </span>
+
+                        </label>
+
+
+                        <label class="policy-option">
+
+                            <input
+                                type="checkbox"
+                                id="acceptedTerms"
+                                required
+                            >
+
+                            <span>
+                                I agree to the
+
+                                <a href="#" id="termsLink">
+                                    Terms and Conditions
+                                </a>
+
+                                and
+
+                                <a href="#" id="privacyLink">
+                                    Privacy Policy
+                                </a>.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- SUBMIT BUTTON -->
+                    <button
+                        type="submit"
+                        class="auth-button"
+                    >
+                        Create My Account
+                    </button>
+
+
+                    <!-- REGISTRATION MESSAGE -->
+                    <p id="signupMessage" class="message"></p>
+
+                </form>
+
+
+                <!-- LOGIN LINK -->
+                <p class="switch-auth">
+
+                    Already have an account?
+
+                    <a href="login.html">Sign In</a>
+
+                </p>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <p class="auth-bottom">
+                © 2026 EPHESUS HOTEL. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

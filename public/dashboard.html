@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Dashboard | EPHESUS HOTEL</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="brand">
+                EPHESUS<span>.</span>
+            </a>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#rooms" class="nav-link">
+                    <span>▣</span> Explore Rooms
+                </a>
+
+                <a href="#quick-reservation" class="nav-link">
+                    <span>◇</span> Quick Reservation
+                </a>
+
+                <a href="#history" class="nav-link">
+                    <span>▤</span> History
+                </a>
+
+                <a href="#services" class="nav-link">
+                    <span>✧</span> Hotel Services
+                </a>
+
+                <a href="#profile" class="nav-link">
+                    <span>♙</span> My Profile
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <p class="sidebar-label">ACCOUNT</p>
+
+                <a href="#" class="nav-link" id="logoutButton">
+                    <span>↪</span> Sign Out
+                </a>
+
+                <div class="sidebar-footer">
+                    <p>EPHESUS HOTEL</p>
+                    <span>Luxury • Comfort • Excellence</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <p class="topbar-label">CUSTOMER PORTAL</p>
+                    <h2>My Dashboard</h2>
+                </div>
+
+                <div class="topbar-user">
+
+                    <div class="user-avatar">G</div>
+
+                    <div>
+                        <strong id="customerName">Guest</strong>
+                        <span>Valued Customer</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- 1. WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <div class="welcome-text">
+
+                    <p class="section-label">WELCOME TO EPHESUS</p>
+
+                    <h1>
+                        Your comfort,
+                        <br>
+                        <em>our priority.</em>
+                    </h1>
+
+                    <p>
+                        Enjoy exceptional hospitality and manage
+                        your hotel experience in one place.
+                    </p>
+
+                    <a href="#rooms" class="gold-button">
+                        Explore Our Rooms →
+                    </a>
+
+                </div>
+
+                <div class="welcome-image"></div>
+
+            </section>
+
+
+            <!-- 2. BOOKING STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">▤</div>
+
+                    <p>Total Bookings</p>
+
+                    <h2 id="totalBookings">0</h2>
+
+                    <span>Your complete reservation history</span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">◷</div>
+
+                    <p>Upcoming Stays</p>
+
+                    <h2 id="upcomingBookings">0</h2>
+
+                    <span>Your upcoming visits</span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">★</div>
+
+                    <p>Customer Status</p>
+
+                    <h2>Standard</h2>
+
+                    <span>Thank you for choosing us</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- 3. EXPLORE ROOMS -->
+            <section class="content-section" id="rooms">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">DISCOVER COMFORT</p>
+
+                        <h2>Explore Our Rooms</h2>
+                    </div>
+
+                </div>
+
+                <!-- ROOMS WILL BE LOADED FROM MYSQL -->
+                <div class="room-grid" id="roomGrid">
+
+                    <p>Loading available rooms...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 4. QUICK RESERVATION -->
+            <section class="content-section" id="quick-reservation">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-subtitle">PLAN YOUR STAY</span>
+
+                        <h2>Find Your Perfect Stay</h2>
+
+                        <p>
+                            Discover comfort, elegance and exceptional hospitality.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="quick-booking-card">
+
+                    <form
+                        action="/reservation.html"
+                        method="GET"
+                        class="quick-booking-form"
+                    >
+
+                        <div class="booking-field">
+
+                            <label for="quickCheckIn">CHECK-IN</label>
+
+                            <input
+                                type="date"
+                                id="quickCheckIn"
+                                name="checkIn"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="booking-field">
+
+                            <label for="quickCheckOut">CHECK-OUT</label>
+
+                            <input
+                                type="date"
+                                id="quickCheckOut"
+                                name="checkOut"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="booking-field">
+
+                            <label for="quickGuests">GUESTS</label>
+
+                            <select
+                                id="quickGuests"
+                                name="guests"
+                                required
+                            >
+
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="quick-booking-button"
+                        >
+
+                            Find a Room
+
+                            <span>→</span>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- 5. RESERVATION HISTORY -->
+            <section class="content-section" id="history">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">YOUR RESERVATIONS</p>
+
+                        <h2>Reservation History</h2>
+
+                        <p>
+                            View and manage all your hotel reservations
+                            in one place.
+                        </p>
+                    </div>
+
+                    <a href="#rooms" class="text-link">
+                        Make a Reservation →
+                    </a>
+
+                </div>
+
+
+                <!-- RESERVATIONS WILL BE LOADED FROM MYSQL -->
+                <div class="empty-state">
+
+                    <div class="empty-icon">▤</div>
+
+                    <h3>No Reservation History Yet</h3>
+
+                    <p>
+                        Your reservations will automatically appear here
+                        after you make your first booking.
+                    </p>
+
+                    <a href="#rooms" class="gold-button">
+                        Explore Rooms
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- 6. HOTEL SERVICES -->
+            <section class="content-section" id="services">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">EXCEPTIONAL HOSPITALITY</p>
+
+                        <h2>Our Hotel Services</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <div class="service-card">
+
+                        <span>✧</span>
+
+                        <h3>Restaurant</h3>
+
+                        <p>
+                            Enjoy delicious meals and dining experiences.
+                        </p>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <span>◇</span>
+
+                        <h3>Room Service</h3>
+
+                        <p>
+                            Comfort and convenience at your room.
+                        </p>
+
+                    </div>
+
+
+                    <div class="service-card">
+
+                        <span>⌁</span>
+
+                        <h3>Free Wi-Fi</h3>
+
+                        <p>
+                            Stay connected throughout your visit.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 7. CUSTOMER PROFILE -->
+            <section
+                class="content-section profile-section"
+                id="profile"
+            >
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">YOUR ACCOUNT</p>
+
+                        <h2>Customer Profile</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="profile-card">
+
+                    <div class="profile-avatar user-avatar">G</div>
+
+                    <div>
+
+                        <h3 id="profileName">Guest</h3>
+
+                        <p id="profileEmail">
+                            Loading account information...
+                        </p>
+
+                        <span>EPHESUS HOTEL Customer</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <p>
+                    © 2026 EPHESUS HOTEL. All rights reserved.
+                </p>
+
+                <span>Luxury • Comfort • Excellence</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script src="js/dashboard.js"></script>
+
+    <!-- ROOMS JAVASCRIPT -->
+    <script src="js/rooms.js"></script>
+
+    <!-- RESERVATION HISTORY JAVASCRIPT -->
+    <script src="js/bookings.js"></script>
+
+</body>
+
+</html>

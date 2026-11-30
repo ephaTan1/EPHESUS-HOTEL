@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Reserve your stay at EPHESUS HOTEL and submit your payment information securely.">
+
+    <title>Room Reservation | EPHESUS HOTEL</title>
+
+    <link rel="stylesheet" href="css/reservation.css">
+
+    <style>
+        /* ==========================================
+           PAYMENT SECTION
+        ========================================== */
+
+        .payment-section {
+            margin-top: 30px;
+            padding: 25px;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            background: #faf9f6;
+        }
+
+        .payment-section h2 {
+            margin-bottom: 10px;
+        }
+
+        .payment-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .payment-instructions {
+            padding: 18px;
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        .payment-instructions h3 {
+            margin-bottom: 12px;
+            color: #142238;
+        }
+
+        .payment-detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .payment-detail:last-child {
+            border-bottom: none;
+        }
+
+        .payment-detail span {
+            color: #666;
+        }
+
+        .payment-detail strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+            color: #142238;
+        }
+
+        .payment-notice {
+            background: #fff8e8;
+            border-left: 4px solid #c99b42;
+            padding: 13px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           CUSTOMER PAYMENT ACCOUNT CARDS
+        ========================================== */
+
+        .customer-payment-account {
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .customer-payment-account:hover {
+            border-color: #c6a15b;
+            box-shadow: 0 4px 14px rgba(20, 34, 56, 0.07);
+            transform: translateY(-2px);
+        }
+
+        .customer-payment-account:has(
+            input[name="paymentAccountId"]:checked
+        ) {
+            border: 2px solid #c49a45;
+            background: #fffdf7;
+            box-shadow: 0 4px 14px rgba(196, 154, 69, 0.12);
+        }
+
+        .customer-payment-account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .customer-payment-account-header h4 {
+            color: #142238;
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .customer-payment-account-type {
+            background: #f6f0e5;
+            color: #9a7536;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        .customer-payment-account .payment-detail {
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .customer-payment-account .payment-detail:last-of-type {
+            border-bottom: none;
+        }
+
+        .customer-payment-account .payment-detail strong {
+            color: #142238;
+        }
+
+        /* ==========================================
+           COPY ACCOUNT BUTTON
+        ========================================== */
+
+        .copy-payment-account {
+            width: 100%;
+            margin-top: 14px;
+            padding: 11px 15px;
+            background: #142238;
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .copy-payment-account:hover {
+            background: #203550;
+        }
+
+        .copy-payment-account:disabled {
+            background: #287a4b;
+            cursor: default;
+        }
+
+        /* ==========================================
+           PAYMENT ACCOUNT RADIO SELECTION
+        ========================================== */
+
+        .payment-account-choice {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 12px;
+            background: #f0f7ff;
+            border: 1px solid #d5e5f5;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #142238;
+            line-height: 1.5;
+            transition: all 0.2s ease;
+        }
+
+        .payment-account-choice:hover {
+            background: #e8f2ff;
+            border-color: #9bbbdc;
+        }
+
+        .payment-account-choice input {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: #c49a45;
+            cursor: pointer;
+        }
+
+        .payment-account-choice span {
+            font-size: 13px;
+        }
+
+        /* ==========================================
+           PAYMENT EMPTY STATES AND MESSAGES
+        ========================================== */
+
+        .payment-empty-state {
+            padding: 14px;
+            background: #ffffff;
+            color: #777777;
+            border: 1px dashed #d8d8d8;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .payment-accounts-message {
+            margin: 12px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .payment-accounts-message.error {
+            color: #b42318;
+        }
+
+        .payment-accounts-message.success {
+            color: #287a4b;
+        }
+
+        /* ==========================================
+           SCREENSHOT UPLOAD
+        ========================================== */
+
+        .upload-area {
+            border: 2px dashed #c9c1b2;
+            border-radius: 10px;
+            padding: 22px;
+            text-align: center;
+            background: #fff;
+            transition: border-color 0.2s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #c49a45;
+        }
+
+        .upload-area input {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .upload-area p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        #paymentPreview {
+            display: none;
+            width: 100%;
+            max-width: 350px;
+            max-height: 350px;
+            object-fit: contain;
+            margin: 20px auto 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .payment-required {
+            color: #b42318;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* ==========================================
+           SUBMIT BUTTON
+        ========================================== */
+
+        #submitReservation {
+            transition: all 0.2s ease;
+        }
+
+        #submitReservation:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* ==========================================
+           MOBILE RESPONSIVENESS
+        ========================================== */
+
+        @media (max-width: 600px) {
+
+            .payment-section {
+                padding: 16px;
+            }
+
+            .payment-instructions {
+                padding: 14px;
+            }
+
+            .payment-detail {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .payment-detail strong {
+                text-align: left;
+            }
+
+            .customer-payment-account {
+                padding: 14px;
+            }
+
+            .customer-payment-account-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .payment-account-choice {
+                align-items: flex-start;
+            }
+
+            .upload-area {
+                padding: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+    <header class="reservation-header">
+
+        <a href="dashboard.html" class="brand">
+            EPHESUS<span>.</span>
+        </a>
+
+        <a href="dashboard.html" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </header>
+
+    <main class="reservation-container">
+
+        <!-- HEADING -->
+
+        <section class="reservation-heading">
+
+            <p class="section-label">
+                EXPERIENCE EXCEPTIONAL HOSPITALITY
+            </p>
+
+            <h1>Reserve Your <em>Perfect Stay</em></h1>
+
+            <p>
+                Choose your preferred room, select your dates,
+                and let us make your stay unforgettable.
+            </p>
+
+        </section>
+
+        <!-- RESERVATION CARD -->
+
+        <section class="reservation-card">
+
+            <div class="reservation-form-area">
+
+                <h2>Reservation Details</h2>
+
+                <p class="form-description">
+                    Please complete the information below.
+                </p>
+
+                <form id="reservationForm" enctype="multipart/form-data">
+
+                    <!-- ROOM -->
+
+                    <div class="form-group">
+
+                        <label for="roomId">Select Your Room</label>
+
+                        <select id="roomId" name="roomId" required>
+
+                            <option value="">
+                                Loading available rooms...
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- DATES -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="checkIn">Check-in Date</label>
+
+                            <input
+                                type="date"
+                                id="checkIn"
+                                name="checkIn"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="checkOut">Check-out Date</label>
+
+                            <input
+                                type="date"
+                                id="checkOut"
+                                name="checkOut"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- GUESTS -->
+
+                    <div class="form-group">
+
+                        <label for="guests">Number of Guests</label>
+
+                        <select id="guests" name="guests" required>
+
+                            <option value="">Select guests</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- SPECIAL REQUESTS -->
+
+                    <div class="form-group">
+
+                        <label for="specialRequests">
+                            Special Requests (Optional)
+                        </label>
+
+                        <textarea
+                            id="specialRequests"
+                            name="specialRequests"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="Tell us about any special requirements..."
+                        ></textarea>
+
+                    </div>
+
+                    <!-- PRICE SUMMARY -->
+
+                    <div class="price-summary">
+
+                        <p>Estimated Total Price</p>
+
+                        <h2 id="totalPrice">ETB 0.00</h2>
+
+                        <span id="stayDuration">
+                            Select your room and dates.
+                        </span>
+
+                    </div>
+
+                    <!-- PAYMENT INFORMATION -->
+
+                    <section class="payment-section">
+
+                        <h2>Payment Information</h2>
+
+                        <p class="payment-description">
+                            Choose the hotel's official bank account
+                            or digital wallet that you used to make
+                            your payment.
+                        </p>
+
+                        <!-- BANK ACCOUNTS -->
+
+                        <div class="payment-instructions">
+
+                            <h3>Available Bank Accounts</h3>
+
+                            <p class="payment-description">
+                                Choose one of the hotel's active bank
+                                accounts to complete your payment.
+                            </p>
+
+                            <div id="bankAccountsContainer">
+                                <p>Loading bank accounts...</p>
+                            </div>
+
+                        </div>
+
+                        <!-- DIGITAL WALLETS -->
+
+                        <div class="payment-instructions">
+
+                            <h3>Digital Wallets</h3>
+
+                            <p class="payment-description">
+                                You can also pay using one of the available
+                                digital wallet accounts.
+                            </p>
+
+                            <div id="walletAccountsContainer">
+                                <p>Loading digital wallets...</p>
+                            </div>
+
+                        </div>
+
+                        <!-- PAYMENT ACCOUNT MESSAGE -->
+
+                        <div
+                            id="paymentAccountsMessage"
+                            class="payment-accounts-message"
+                            role="status"
+                            aria-live="polite">
+                        </div>
+
+                        <!-- PAYMENT AMOUNT -->
+
+                        <div class="payment-instructions">
+
+                            <div class="payment-detail">
+
+                                <span>Amount to Pay</span>
+
+                                <strong id="paymentAmount">
+                                    ETB 0.00
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <!-- IMPORTANT NOTICE -->
+
+                        <div class="payment-notice">
+
+                            <strong>Important:</strong>
+
+                            Please verify the hotel's payment account
+                            before transferring money. Your reservation
+                            will remain unconfirmed until an administrator
+                            verifies your payment and room availability.
+
+                        </div>
+
+                        <!-- TRANSACTION REFERENCE -->
+
+                        <div class="form-group">
+
+                            <label for="paymentReference">
+                                Mobile Banking Transaction Reference
+                            </label>
+
+                            <input
+                                type="text"
+                                id="paymentReference"
+                                name="paymentReference"
+                                maxlength="100"
+                                placeholder="Enter your transaction reference"
+                                required
+                            >
+
+                        </div>
+
+                        <!-- SCREENSHOT UPLOAD -->
+
+                        <div class="form-group">
+
+                            <label for="paymentScreenshot">
+                                Payment Screenshot
+                            </label>
+
+                            <div class="upload-area">
+
+                                <strong>Upload your payment screenshot</strong>
+
+                                <p>
+                                    Choose a clear screenshot showing
+                                    your successful payment.
+                                </p>
+
+                                <input
+                                    type="file"
+                                    id="paymentScreenshot"
+                                    name="paymentScreenshot"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    required
+                                >
+
+                                <p>
+                                    Accepted formats: JPG, PNG and WEBP.
+                                    Maximum size: 5 MB.
+                                </p>
+
+                                <img
+                                    id="paymentPreview"
+                                    alt="Payment screenshot preview"
+                                >
+
+                                <p
+                                    id="paymentFileMessage"
+                                    class="payment-required"
+                                    role="status">
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- RESERVATION MESSAGE -->
+
+                    <div
+                        id="reservationMessage"
+                        class="reservation-message"
+                        role="status"
+                        aria-live="polite">
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+
+                    <button type="submit" id="submitReservation">
+                        Submit Reservation for Verification →
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- SIDEBAR -->
+
+            <aside class="reservation-sidebar">
+
+                <div class="sidebar-decoration">✧</div>
+
+                <p>EPHESUS HOTEL</p>
+
+                <h2>
+                    Luxury is not just a place.
+                    <em>It's an experience.</em>
+                </h2>
+
+                <div class="reservation-benefits">
+
+                    <div>
+                        <span>✓</span>
+                        Exceptional comfort
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Elegant accommodation
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Personalized hospitality
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Secure payment verification
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="reservation-footer">
+
+            © 2026 EPHESUS HOTEL. All rights reserved.
+
+        </footer>
+
+    </main>
+
+    <!-- RESERVATION JAVASCRIPT -->
+
+    <script src="js/reservation.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Experience exceptional hospitality at EPHESUS HOTEL. Discover luxury rooms, dining and unforgettable stays.">
+
+    <title>EPHESUS HOTEL | Luxury & Comfort</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/index.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <span id="headerHotelName">EPHESUS HOTEL</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#rooms">Rooms & Suites</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-link">Login</a>
+                <a href="signup.html" class="btn btn-gold">Sign Up</a>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content container">
+
+                <p class="eyebrow" id="heroHotelName">
+                    WELCOME TO EPHESUS HOTEL
+                </p>
+
+                <h1>Where Luxury Meets <em>Comfort.</em></h1>
+
+                <p class="hero-description">
+                    Discover exceptional hospitality, elegant accommodation
+                    and unforgettable experiences.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#rooms" class="btn btn-gold">Explore Rooms</a>
+                    <a href="#about" class="btn btn-outline">Discover More</a>
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span>EXCEPTIONAL HOSPITALITY</span>
+                <span>TIMELESS COMFORT</span>
+                <span>UNFORGETTABLE EXPERIENCES</span>
+            </div>
+
+        </section>
+
+        <!-- BOOKING SECTION -->
+
+        <section class="booking-section container">
+
+            <form class="booking-form">
+
+                <div class="booking-field">
+                    <label for="checkin">CHECK IN</label>
+                    <input type="date" id="checkin" required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="checkout">CHECK OUT</label>
+                    <input type="date" id="checkout" required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="guests">GUESTS</label>
+
+                    <select id="guests">
+                        <option value="1">1 Guest</option>
+                        <option value="2" selected>2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn btn-dark">
+                    Check Availability
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section container" id="about">
+
+            <div class="welcome-text">
+
+                <p class="eyebrow dark-eyebrow">
+                    THE EPHESUS EXPERIENCE
+                </p>
+
+                <h2>
+                    Welcome to <span id="welcomeHotelName">EPHESUS HOTEL</span>.
+                    <br>
+                    <em>A Beautiful Experience.</em>
+                </h2>
+
+                <p>
+                    At EPHESUS HOTEL, every detail is designed to make
+                    your stay extraordinary. Enjoy elegant spaces,
+                    thoughtful service and memorable moments.
+                </p>
+
+                <a href="about.html" class="text-link">
+                    Discover Our Hotel →
+                </a>
+
+            </div>
+
+            <div class="welcome-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000"
+                    alt="Luxury hotel swimming pool and resort">
+
+            </div>
+
+        </section>
+
+        <!-- ROOMS SECTION -->
+
+        <section class="rooms-section" id="rooms">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow dark-eyebrow">
+                        ACCOMMODATION
+                    </p>
+
+                    <h2>Rooms & <em>Suites</em></h2>
+
+                    <p>Find the perfect space for your next stay.</p>
+
+                </div>
+
+                <!-- ROOMS WILL LOAD FROM MYSQL -->
+
+                <div class="room-grid" id="homeRoomGrid">
+
+                    <p>Loading available rooms...</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SERVICES SECTION -->
+
+        <section class="services-section container" id="services">
+
+            <div class="section-heading">
+
+                <p class="eyebrow dark-eyebrow">
+                    OUR FACILITIES
+                </p>
+
+                <h2>Designed Around <em>You.</em></h2>
+
+            </div>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+                    <span>01</span>
+                    <h3>Fine Dining</h3>
+                    <p>Exceptional dining experiences and delicious cuisine.</p>
+                </article>
+
+                <article class="service-card">
+                    <span>02</span>
+                    <h3>Swimming Pool</h3>
+                    <p>Relax and refresh in our beautiful swimming facilities.</p>
+                </article>
+
+                <article class="service-card">
+                    <span>03</span>
+                    <h3>Fitness Center</h3>
+                    <p>Maintain your fitness routine during your stay.</p>
+                </article>
+
+                <article class="service-card">
+                    <span>04</span>
+                    <h3>Spa & Wellness</h3>
+                    <p>Enjoy moments of relaxation and rejuvenation.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer" id="contact">
+
+        <div class="container footer-content">
+
+            <!-- HOTEL INFORMATION -->
+
+            <div>
+
+                <a href="#home" class="logo footer-logo">
+                    <span id="footerHotelName">EPHESUS HOTEL</span>
+                </a>
+
+                <p>Luxury, comfort and exceptional hospitality.</p>
+
+            </div>
+
+            <!-- EXPLORE -->
+
+            <div>
+
+                <h3>Explore</h3>
+
+                <a href="#rooms">Rooms & Suites</a>
+                <a href="#services">Our Services</a>
+                <a href="about.html">About Us</a>
+
+            </div>
+
+            <!-- ACCOUNT -->
+
+            <div>
+
+                <h3>Account</h3>
+
+                <a href="login.html">Login</a>
+                <a href="signup.html">Create Account</a>
+
+            </div>
+
+            <!-- CONTACT INFORMATION -->
+
+            <div>
+
+                <h3>Contact Information</h3>
+
+                <p id="footerLocation">Loading location...</p>
+
+                <p id="footerPhone">Loading phone number...</p>
+
+                <p id="footerEmail">Loading email address...</p>
+
+                <a href="contact.html">Contact Us →</a>
+
+            </div>
+
+        </div>
+
+        <p id="hotelInfoMessage" class="copyright"></p>
+
+        <div class="copyright">
+
+            © <span id="footerYear"></span>
+
+            <span id="footerCopyrightName">EPHESUS HOTEL</span>.
+
+            All rights reserved.
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

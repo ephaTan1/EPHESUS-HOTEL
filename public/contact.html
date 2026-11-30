@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | EPHESUS HOTEL</title>
+
+    <script src="js/contact.js" defer></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #263238;
+        }
+
+        header {
+            background: #172b3a;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            color: #d6ad60;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #d6ad60;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #172b3a, #38576b);
+            color: white;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #d6ad60;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #172b3a;
+            font-size: 30px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #667;
+            margin-bottom: 35px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .contact-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            color: #172b3a;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: #667;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card a {
+            text-decoration: none;
+        }
+
+        .contact-card a:hover {
+            color: #b58b3e;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+        }
+
+        footer {
+            background: #172b3a;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 60px;
+        }
+
+        footer span {
+            color: #d6ad60;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2 id="headerHotelName">EPHESUS HOTEL</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Contact Us</h1>
+        <p>We are always happy to hear from you.</p>
+    </section>
+
+    <main class="container">
+
+        <h2>Get In Touch</h2>
+
+        <p class="intro">
+            Contact us for reservations, questions, or more information
+            about our hotel.
+        </p>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <div class="icon">📍</div>
+                <h3>Our Location</h3>
+                <p id="contactLocation">Loading location...</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">📞</div>
+                <h3>Phone Number</h3>
+                <p id="contactPhone">Loading phone number...</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">✉️</div>
+                <h3>Email Address</h3>
+                <p id="contactEmail">Loading email address...</p>
+            </div>
+
+        </div>
+
+        <p class="message" id="contactMessage"></p>
+
+    </main>
+
+    <footer>
+        <p>
+            &copy; <span id="footerYear"></span>
+            <span id="footerHotelName">EPHESUS HOTEL</span>.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
