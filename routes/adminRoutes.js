@@ -3,6 +3,8 @@
 // EPHESUS HOTEL - ADMIN ROUTES
 // ==========================================
 
+const { Readable } = require("stream");
+const { get } = require("@vercel/blob");
 const bcrypt = require("bcrypt");
 const express = require("express");
 const path = require("path");
@@ -14,6 +16,7 @@ const { db } = require("../config/db");
 const { requireAdmin } = require("../middleware/authMiddleware");
 
 // PRIVATE PAYMENT UPLOAD DIRECTORY
+// Used only for older local screenshots.
 const paymentUploadDirectory = path.resolve(
     __dirname,
     "../uploads/payment-proofs"
@@ -148,6 +151,7 @@ router.get("/reservations", requireAdmin, async (req, res) => {
 
 // ==========================================
 // 3. SECURE PAYMENT SCREENSHOT VIEWING
+// PRIVATE VERCEL BLOB + LEGACY LOCAL FILES
 // ==========================================
 
 router.get(
@@ -178,7 +182,8 @@ router.get(
                 });
             }
 
-            const storedPath = reservations[0].payment_screenshot;
+            const storedPath =
+                reservations[0].payment_screenshot;
 
             if (!storedPath) {
                 return res.status(404).json({
@@ -187,7 +192,7 @@ router.get(
                 });
             }
 
-            // Only allow a filename, never an arbitrary file path.
+            // Only allow safe image filenames.
             const filename = path.basename(storedPath);
 
             const allowedFilename =
@@ -200,34 +205,8 @@ router.get(
                 });
             }
 
-            const screenshotPath = path.resolve(
-                paymentUploadDirectory,
-                filename
-            );
-
-            // Ensure the file stays inside the private upload directory.
-            if (
-                !screenshotPath.startsWith(
-                    paymentUploadDirectory + path.sep
-                )
-            ) {
-                return res.status(403).json({
-                    success: false,
-                    message: "Access denied."
-                });
-            }
-
-            if (
-                !fs.existsSync(screenshotPath) ||
-                !fs.statSync(screenshotPath).isFile()
-            ) {
-                return res.status(404).json({
-                    success: false,
-                    message: "Payment screenshot file not found."
-                });
-            }
-
-            const extension = path.extname(filename).toLowerCase();
+            const extension =
+                path.extname(filename).toLowerCase();
 
             const contentTypes = {
                 ".jpg": "image/jpeg",
@@ -236,19 +215,136 @@ router.get(
                 ".webp": "image/webp"
             };
 
+            // Prevent browsers and proxies from caching
+            // private customer payment screenshots.
             res.setHeader(
-                "Content-Type",
-                contentTypes[extension]
+                "Cache-Control",
+                "private, no-store, max-age=0"
             );
 
-            res.setHeader("Cache-Control", "no-store");
+            res.setHeader("Pragma", "no-cache");
 
             res.setHeader(
                 "X-Content-Type-Options",
                 "nosniff"
             );
 
-            res.sendFile(screenshotPath);
+            // --------------------------------------
+            // NEW PRIVATE VERCEL BLOB SCREENSHOTS
+            // Expected path:
+            // payment-proofs/<UUID>.<extension>
+            // --------------------------------------
+
+            const isBlobPath =
+                storedPath === `payment-proofs/${filename}`;
+
+            if (isBlobPath) {
+                const blobResult = await get(storedPath, {
+                    access: "private"
+                });
+
+                if (
+                    !blobResult ||
+                    blobResult.statusCode !== 200 ||
+                    !blobResult.stream
+                ) {
+                    return res.status(404).json({
+                        success: false,
+                        message: "Payment screenshot file not found."
+                    });
+                }
+
+                res.setHeader(
+                    "Content-Type",
+                    contentTypes[extension]
+                );
+
+                const nodeStream = Readable.fromWeb(
+                    blobResult.stream
+                );
+
+                nodeStream.on("error", (streamError) => {
+                    console.error(
+                        "Payment screenshot stream error:",
+                        streamError.message
+                    );
+
+                    if (!res.headersSent) {
+                        res.status(500).end();
+                    } else {
+                        res.destroy(streamError);
+                    }
+                });
+
+                return nodeStream.pipe(res);
+            }
+
+            // --------------------------------------
+            // LEGACY LOCAL SCREENSHOTS
+            // Expected path:
+            // uploads/payment-proofs/<UUID>.<extension>
+            // --------------------------------------
+
+            const isLegacyLocalPath =
+                storedPath === path.posix.join(
+                    "uploads",
+                    "payment-proofs",
+                    filename
+                );
+
+            if (!isLegacyLocalPath) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid payment screenshot path."
+                });
+            }
+
+            const screenshotPath = path.resolve(
+                paymentUploadDirectory,
+                filename
+            );
+
+            if (
+                path.dirname(screenshotPath) !==
+                paymentUploadDirectory
+            ) {
+                return res.status(403).json({
+                    success: false,
+                    message: "Access denied."
+                });
+            }
+
+            let fileStats;
+
+            try {
+                fileStats = await fs.promises.stat(
+                    screenshotPath
+                );
+
+            } catch (fileError) {
+                if (fileError.code === "ENOENT") {
+                    return res.status(404).json({
+                        success: false,
+                        message: "Payment screenshot file not found."
+                    });
+                }
+
+                throw fileError;
+            }
+
+            if (!fileStats.isFile()) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Payment screenshot file not found."
+                });
+            }
+
+            res.setHeader(
+                "Content-Type",
+                contentTypes[extension]
+            );
+
+            return res.sendFile(screenshotPath);
 
         } catch (error) {
             console.error(
@@ -256,10 +352,14 @@ router.get(
                 error.message
             );
 
-            res.status(500).json({
-                success: false,
-                message: "Unable to open payment screenshot."
-            });
+            if (!res.headersSent) {
+                res.status(500).json({
+                    success: false,
+                    message: "Unable to open payment screenshot."
+                });
+            } else {
+                res.destroy(error);
+            }
         }
     }
 );

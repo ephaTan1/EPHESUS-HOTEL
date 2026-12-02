@@ -12,6 +12,7 @@ const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 const crypto = require("crypto");
+const { put, del } = require("@vercel/blob");
 
 // ==========================================
 // 1. PAYMENT SCREENSHOT UPLOAD CONFIGURATION
@@ -22,32 +23,7 @@ const uploadDirectory = path.join(
     "../uploads/payment-proofs"
 );
 
-if (!fs.existsSync(uploadDirectory)) {
-    fs.mkdirSync(uploadDirectory, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-
-    destination: (req, file, callback) => {
-        callback(null, uploadDirectory);
-    },
-
-    filename: (req, file, callback) => {
-
-        const extensionMap = {
-            "image/jpeg": ".jpg",
-            "image/png": ".png",
-            "image/webp": ".webp"
-        };
-
-        const extension = extensionMap[file.mimetype];
-
-        const filename = crypto.randomUUID() + extension;
-
-        callback(null, filename);
-    }
-
-});
+const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, callback) => {
 
@@ -73,7 +49,7 @@ const upload = multer({
     fileFilter: fileFilter,
 
     limits: {
-        fileSize: 5 * 1024 * 1024
+        fileSize: 4 * 1024 * 1024
     }
 
 });
@@ -210,7 +186,6 @@ router.post(
 
     requireCustomer,
 
-    // RECEIVE PAYMENT SCREENSHOT
     (req, res, next) => {
 
         upload.single("paymentScreenshot")(
@@ -226,7 +201,7 @@ router.post(
 
                             return res.status(400).json({
                                 success: false,
-                                message: "Payment screenshot must not exceed 5 MB."
+                                message: "Payment screenshot must not exceed 4 MB."
                             });
 
                         }
@@ -255,6 +230,7 @@ router.post(
     async (req, res) => {
 
         let connection;
+        let uploadedBlobPathname = null;
 
         try {
 
@@ -293,8 +269,6 @@ router.post(
                 });
 
             }
-
-            // CHECK PAYMENT SCREENSHOT
 
             if (!req.file) {
 
@@ -640,14 +614,37 @@ router.post(
             );
 
             // ======================================
-            // 14. SAVE PAYMENT SCREENSHOT PATH
+            // 14. UPLOAD PAYMENT SCREENSHOT TO PRIVATE VERCEL BLOB
             // ======================================
 
-            const screenshotPath = path.posix.join(
-                "uploads",
-                "payment-proofs",
-                req.file.filename
+            const extensionMap = {
+                "image/jpeg": ".jpg",
+                "image/png": ".png",
+                "image/webp": ".webp"
+            };
+
+            const fileExtension = extensionMap[req.file.mimetype];
+
+            if (!fileExtension || !req.file.buffer) {
+                throw new Error("The uploaded payment screenshot is invalid.");
+            }
+
+            const blobFilename =
+                `payment-proofs/${crypto.randomUUID()}${fileExtension}`;
+
+            const uploadedBlob = await put(
+                blobFilename,
+                req.file.buffer,
+                {
+                    access: "private",
+                    contentType: req.file.mimetype,
+                    addRandomSuffix: false
+                }
             );
+
+            uploadedBlobPathname = uploadedBlob.pathname;
+
+            const screenshotPath = uploadedBlobPathname;
 
             // ======================================
             // 15. INSERT RESERVATION AND PAYMENT DATA
@@ -692,6 +689,8 @@ router.post(
             // ======================================
 
             await connection.commit();
+
+            uploadedBlobPathname = null;
 
             // ======================================
             // 17. SEND SUCCESS RESPONSE
@@ -760,10 +759,31 @@ router.post(
 
             await removeUploadedFile(req.file);
 
-            console.error(
-                "Reservation error:",
-                error.message
-            );
+            if (uploadedBlobPathname) {
+                try {
+                    await del(uploadedBlobPathname, {
+                        access: "private"
+                    });
+                } catch (blobDeleteError) {
+                    console.error(
+                        "Unable to clean up payment screenshot Blob:",
+                        blobDeleteError.message
+                    );
+                }
+            }
+
+            // ======================================
+            // DETAILED RESERVATION ERROR LOGGING
+            // ======================================
+
+            console.error("========== RESERVATION ERROR ==========");
+            console.error("Message:", error.message);
+            console.error("Code:", error.code);
+            console.error("Errno:", error.errno);
+            console.error("SQL State:", error.sqlState);
+            console.error("SQL Message:", error.sqlMessage);
+            console.error("Stack:", error.stack);
+            console.error("========================================");
 
             return res.status(500).json({
 
@@ -878,16 +898,12 @@ router.delete("/:id", async (req, res) => {
 
     try {
 
-        // CHECK CUSTOMER LOGIN
-
         if (!req.session || !req.session.user) {
             return res.status(401).json({
                 success: false,
                 message: "Please log in first."
             });
         }
-
-        // VALIDATE RESERVATION ID
 
         const reservationId = Number(req.params.id);
 
@@ -901,13 +917,9 @@ router.delete("/:id", async (req, res) => {
             });
         }
 
-        // START DATABASE TRANSACTION
-
         connection = await db.getConnection();
 
         await connection.beginTransaction();
-
-        // FIND AND LOCK CUSTOMER'S RESERVATION
 
         const [reservations] = await connection.execute(
 
@@ -941,8 +953,6 @@ router.delete("/:id", async (req, res) => {
 
         const reservation = reservations[0];
 
-        // PROTECT HOTEL PAYMENT RECORDS
-
         const eligiblePaymentStatuses = [
             "rejected",
             "not_submitted"
@@ -965,11 +975,7 @@ router.delete("/:id", async (req, res) => {
 
         }
 
-        // REMEMBER SCREENSHOT PATH
-
         screenshotPath = reservation.payment_screenshot;
-
-        // DELETE RESERVATION FROM MYSQL
 
         await connection.execute(
 
@@ -984,36 +990,39 @@ router.delete("/:id", async (req, res) => {
 
         );
 
-        // COMMIT DATABASE CHANGE
-
         await connection.commit();
 
+        // ======================================
         // DELETE PAYMENT SCREENSHOT SAFELY
+        // ======================================
 
         if (screenshotPath) {
 
             try {
 
-                const filename = path.basename(
-                    screenshotPath
-                );
+                const filename = path.basename(screenshotPath);
 
                 const validFilename =
-                    /^[a-f0-9-]+\.(jpg|jpeg|png|webp)$/i.test(
-                        filename
-                    );
+                    /^[a-f0-9-]+\.(jpg|jpeg|png|webp)$/i.test(filename);
 
-                const expectedRelativePath =
+                const isBlobPath =
+                    screenshotPath === `payment-proofs/${filename}`;
+
+                const isLegacyLocalPath =
+                    screenshotPath ===
                     path.posix.join(
                         "uploads",
                         "payment-proofs",
                         filename
                     );
 
-                if (
-                    validFilename &&
-                    screenshotPath === expectedRelativePath
-                ) {
+                if (validFilename && isBlobPath) {
+
+                    await del(screenshotPath, {
+                        access: "private"
+                    });
+
+                } else if (validFilename && isLegacyLocalPath) {
 
                     const absoluteFilePath = path.resolve(
                         __dirname,
@@ -1025,11 +1034,7 @@ router.delete("/:id", async (req, res) => {
                         path.dirname(absoluteFilePath) ===
                         path.resolve(uploadDirectory)
                     ) {
-
-                        await fs.promises.unlink(
-                            absoluteFilePath
-                        );
-
+                        await fs.promises.unlink(absoluteFilePath);
                     }
 
                 }
@@ -1037,12 +1042,10 @@ router.delete("/:id", async (req, res) => {
             } catch (fileError) {
 
                 if (fileError.code !== "ENOENT") {
-
                     console.error(
                         "Payment screenshot deletion error:",
                         fileError.message
                     );
-
                 }
 
             }
